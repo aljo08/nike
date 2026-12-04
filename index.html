@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NIKE Swoosh – Bézierjeve krivulje</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="sweetalert2.all.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header id="domov">
+    <nav aria-label="Glavna navigacija">
+      <a class="brand" href="#domov">NIKE / SWOOSH</a>
+      <a href="#bezier">Canvas</a>
+      <a href="#svg">SVG</a>
+      <a href="#original">Original</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="naslov">
+      <div class="uvod">
+        <h1 id="naslov">NIKE<br>SWOOSH</h1>
+        <p>Dva izrisa znaka z Bézierjevimi krivuljami.</p>
+        <img class="uvodni-znak" src="nike-original.png" alt="">
+        <a class="izris-povezava" href="#bezier">Poglej izrise ↓</a>
+      </div>
+      <div class="prijava">
+        <form id="prijava" novalidate>
+          <h2>Prijava</h2>
+          <p>Preizkusi prijavo s šolskim demo računom.</p>
+
+          <label for="uporabnisko-ime">Uporabniško ime</label>
+          <input id="uporabnisko-ime" name="uporabnik" type="text"
+                 autocomplete="username" autocapitalize="none" required>
+
+          <label for="geslo">Geslo</label>
+          <input id="geslo" name="geslo" type="password"
+                 autocomplete="current-password" required>
+
+          <button type="submit">Prijavi se</button>
+          <div class="ponudniki" role="group" aria-label="Drugi načini prijave">
+            <a href="https://accounts.google.com/ServiceLogin"><img src="google.svg" alt="" width="22" height="22">Prijava z Googlom</a>
+            <a href="https://www.facebook.com/login/"><img src="facebook.svg" alt="" width="22" height="22">Prijava s Facebookom</a>
+            <a href="https://account.apple.com/sign-in"><img src="apple.svg" alt="" width="22" height="22">Prijava z računom Apple</a>
+          </div>
+          <p class="demo">Demo račun <code>nike</code> / <code>swoosh123</code></p>
+          <p id="stanje-prijave" role="status"></p>
+          <button type="button" class="odpri-registracijo">Ustvari račun</button>
+        </form>
+      </div>
+    </section>
+
+    <fieldset id="paleta">
+      <legend>Barva znaka Nike</legend>
+      <div>
+        <label><input type="radio" name="barva" value="#000000" checked><span>Črna</span></label>
+        <label><input type="radio" name="barva" value="#1463dc"><span>Modra</span></label>
+        <label><input type="radio" name="barva" value="#d83644"><span>Rdeča</span></label>
+        <label><input type="radio" name="barva" value="#148353"><span>Zelena</span></label>
+        <label><input type="radio" name="barva" value="#dc6911"><span>Oranžna</span></label>
+        <label><input type="radio" name="barva" value="po-meri"><span>Po meri</span></label>
+        <input id="rgb" type="color" value="#1463dc" aria-label="Izberi poljubno barvo znaka Nike">
+      </div>
+    </fieldset>
+    <div class="primerjava">
+      <figure id="bezier">
+        <figcaption>Canvas <code>bezierCurveTo()</code></figcaption>
+        <div class="znak">
+          <canvas id="platno" width="1000" height="357" role="img"
+                  aria-label="Znak Nike, izrisan na platnu Canvas">Brskalnik ne podpira platna Canvas.</canvas>
+        </div>
+      </figure>
+
+      <figure id="svg">
+        <figcaption>SVG <code>&lt;path&gt;</code></figcaption>
+        <div class="znak">
+          <svg viewBox="0 0 1000 357" role="img" aria-labelledby="svg-naslov">
+            <title id="svg-naslov">Znak Nike, izrisan v SVG-ju</title>
+            <path d="M 110 356
+                     C 68 354 39 341 22 317
+                     C -25 258 2 157 116 32
+                     C 126 21 139 6 145 0
+                     C 105 65 93 125 116 160
+                     C 141 205 194 218 269 200
+                     C 331 184 741 75 1000 6
+                     C 794 94 526 208 296 307
+                     C 225 337 168 358 110 356 Z"/>
+          </svg>
+        </div>
+      </figure>
+
+      <figure id="original">
+        <figcaption>Original <code>PNG</code></figcaption>
+        <div class="znak">
+          <img id="referenca" src="nike-original.png" alt="Originalni znak Nike Swoosh" width="960" height="343">
+        </div>
+        <a class="vir" href="https://commons.wikimedia.org/wiki/File:Logo_NIKE.svg">Vir slike · Wikimedia Commons</a>
+      </figure>
+    </div>
+    <section hidden id="registracija" class="registracija" aria-labelledby="naslov-registracije">
+      <h2 id="naslov-registracije">Ustvari račun</h2>
+      <p>Registriraj se in se nato prijavi z novim računom.</p>
+      <form id="obrazec-registracije" novalidate>
+        <label>Ime<input name="ime" autocomplete="given-name" required></label>
+        <label>Priimek<input name="priimek" autocomplete="family-name" required></label>
+        <label class="siroko">E-pošta<input name="email" type="email" autocomplete="email" required></label>
+        <label class="siroko">Uporabniško ime<input name="uporabnik" autocomplete="username" autocapitalize="none" required></label>
+        <label>Geslo<input name="geslo" type="password" autocomplete="new-password" minlength="8" placeholder="Vsaj 8 znakov" required></label>
+        <label>Ponovi geslo<input name="potrditev" type="password" autocomplete="new-password" required></label>
+        <button class="siroko" type="submit">Ustvari račun</button>
+        <a class="siroko" href="#prijava">Nazaj na prijavo</a>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
